@@ -16,4 +16,16 @@ enum class NicknameUpdate { NOT_REGISTERED, ASSIGNED, REPLACED }
  * Пример: {17=null, 29="Лев"}. Обновить ник 17 на "Ира" → ASSIGNED,
  * обновить ник 29 на "Leo" → REPLACED, обновить ник 42 → NOT_REGISTERED.
  */
-fun updateNickname(registry: MutableMap<Int, String?>, id: Int, nickname: String): NicknameUpdate = TODO()
+fun updateNickname(registry: MutableMap<Int, String?>, id: Int, nickname: String): NicknameUpdate {
+    if (registry.containsKey(id)) {
+        if (registry[id] == null) {
+            registry[id] = nickname
+            return NicknameUpdate.ASSIGNED
+        } else {
+            registry[id] = nickname
+            return NicknameUpdate.REPLACED
+        }
+    } else {
+        return NicknameUpdate.NOT_REGISTERED
+    }
+}
